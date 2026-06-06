@@ -1,0 +1,21 @@
+{
+  "name": "工位爽文局",
+  "short_name": "工位爽文",
+  "description": "一个面向打工人的荒诞爽文生成器 / 工位精神回血工具。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff8e9",
+  "theme_color": "#24201b",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["games", "entertainment", "productivity"],
+  "lang": "zh-CN"
+}

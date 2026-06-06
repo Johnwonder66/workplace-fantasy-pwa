@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#24201b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="工位爽文局">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>工位爽文局</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --ink: #29241e;
+      --muted: #756d62;
+      --paper: #fff8e9;
+      --panel: #f2e6d2;
+      --card: #fffdfa;
+      --line: #dfd1bc;
+      --dark: #24201b;
+      --gold: #c48116;
+      --green: #207a5e;
+      --red: #cf5147;
+      --blue: #287b91;
+      --purple: #6b55b8;
+      --pink: #b93767;
+      --shadow: 0 24px 80px rgba(37, 31, 24, .22);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(196,129,22,.18), transparent 28%),
+        radial-gradient(circle at 85% 78%, rgba(32,122,94,.14), transparent 28%),
+        #e7dbc7;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    button, input { font: inherit; }
+
+    .shell {
+      width: min(430px, calc(100vw - 18px));
+      height: min(760px, calc(100vh - 18px));
+      min-height: 580px;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      border-radius: 20px;
+      background: var(--paper);
+      border: 1px solid rgba(41, 36, 30, .12);
+      box-shadow: var(--shadow);
+    }
+
+    .top {
+      height: 52px;
+      padding: 0 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff8e9;
+      background: var(--dark);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .logo {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      color: var(--dark);
+      background: #f6c34d;
+      font-weight: 950;
+    }
+
+    .top-actions { display: flex; gap: 7px; }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 10px;
+      background: rgba(255, 248, 233, .11);
+      color: #fff8e9;
+      cursor: pointer;
+      font-size: 17px;
+    }
+    .icon-btn:active, .btn:active, .chip:active { transform: scale(.98); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #fff1d8;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stat {
+      padding: 7px 2px 6px;
+      text-align: center;
+      border-right: 1px solid var(--line);
+    }
+    .stat:nth-child(4n) { border-right: 0; }
+    .stat b { display: block; font-size: 14px; line-height: 1; }
+    .stat span { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; font-weight: 700; }
+
+    .main {
+      overflow: auto;
+      padding: 15px;
+    }
+
+    .footer {
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      background: var(--panel);
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: 28px; line-height: 1.06; letter-spacing: 0; }
+    h2 { font-size: 21px; line-height: 1.18; letter-spacing: 0; }
+    h3 { font-size: 15px; line-height: 1.3; letter-spacing: 0; }
+    .sub { color: var(--muted); font-size: 13px; line-height: 1.58; }
+
+    .home {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .hero-icon { font-size: 52px; line-height: 1; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px;
+    }
+
+    .panel {
+      display: grid;
+      gap: 11px;
+      animation: rise .18s ease-out;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 13px;
+      padding: 12px 13px;
+      color: #fff8e9;
+      background: var(--dark);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .btn.green { background: var(--green); }
+    .btn.gold { background: var(--gold); }
+    .btn.purple { background: var(--purple); }
+    .btn.alt {
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .badge-row, .chips {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .badge, .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 5px 9px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+    .pill { color: var(--ink); }
+
+    .setup-grid {
+      display: grid;
+      gap: 10px;
+    }
+    .setup-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .chip {
+      min-height: 50px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 9px;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .chip strong { display: block; font-size: 13px; margin-bottom: 3px; }
+    .chip.active {
+      border-color: var(--gold);
+      box-shadow: inset 0 0 0 1px var(--gold);
+      background: #fff3d7;
+    }
+
+    .event-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .scene {
+      min-height: 190px;
+      display: grid;
+      align-content: center;
+      gap: 12px;
+      background:
+        linear-gradient(140deg, rgba(196,129,22,.18), transparent 52%),
+        linear-gradient(315deg, rgba(107,85,184,.13), transparent 52%),
+        #fff;
+    }
+    .scene-icon { font-size: 44px; line-height: 1; }
+    .scene-text { font-size: 16px; line-height: 1.68; }
+    .speaker { color: var(--blue); font-size: 12px; font-weight: 950; }
+
+    .choice-list { display: grid; gap: 8px; }
+    .choice {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fff;
+      color: var(--ink);
+      padding: 11px 12px;
+      cursor: pointer;
+      text-align: left;
+      display: grid;
+      gap: 5px;
+    }
+    .choice:hover { border-color: #b89e76; background: #fff7e8; }
+    .choice b { font-size: 14px; }
+    .choice span { color: var(--muted); font-size: 12px; line-height: 1.42; }
+
+    .delta {
+      background: #eef9f2;
+      border-left: 4px solid var(--green);
+      color: #224f3e;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .delta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .delta-tags span {
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.75);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .delta-tags .up { color: var(--green); }
+    .delta-tags .down { color: var(--red); }
+
+    .result {
+      display: grid;
+      gap: 11px;
+    }
+    .rarity {
+      justify-self: start;
+      display: inline-flex;
+      border-radius: 999px;
+      padding: 5px 11px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 950;
+    }
+    .story {
+      display: grid;
+      gap: 8px;
+    }
+    .story-block {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 12px;
+    }
+    .story-block h3 {
+      margin-bottom: 6px;
+      color: var(--gold);
+      font-size: 13px;
+    }
+    .story-block p {
+      font-size: 14px;
+      line-height: 1.68;
+    }
+
+    .codex-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .mini {
+      min-height: 92px;
+      display: grid;
+      align-content: center;
+      gap: 4px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fff;
+      padding: 8px 6px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .mini.locked {
+      cursor: default;
+      color: #9b9082;
+      background: #f2eadf;
+    }
+    .mini .e { font-size: 25px; }
+    .mini .n { font-size: 11px; font-weight: 900; line-height: 1.24; }
+    .mini .r { font-size: 10px; font-weight: 950; }
+    .section-title {
+      margin: 14px 0 7px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 950;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 240px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 12px;
+      resize: vertical;
+      color: var(--ink);
+      background: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    @media (max-height: 640px) {
+      .shell { min-height: 540px; height: calc(100vh - 10px); }
+      .scene { min-height: 150px; }
+      h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand"><span class="logo">爽</span><span>工位爽文局</span></div>
+      <div class="top-actions">
+        <button class="icon-btn" id="installBtn" title="安装 PWA">＋</button>
+        <button class="icon-btn" id="codexBtn" title="结局图鉴">▦</button>
+      </div>
+    </header>
+    <section class="stats" id="stats"></section>
+    <section class="main" id="main"></section>
+    <footer class="footer">
+      <span id="footerText">荒诞可以，逻辑不能碎</span>
+      <span class="pill" id="progressPill">图鉴 0/0</span>
+    </footer>
+  </main>
+
+  <script>
+    const STORE_KEY = "workplace_fantasy_codex_v1";
+    const STAT_KEYS = ["beauty", "stamina", "money", "iq", "imagination", "emotion", "luck", "charm", "pressure", "worker", "rebel", "expression"];
+    const STAT_LABELS = {
+      beauty: "颜值",
+      stamina: "体力",
+      money: "财富",
+      iq: "智商",
+      imagination: "脑洞",
+      emotion: "情稳",
+      luck: "运气",
+      charm: "魅力",
+      pressure: "抗压",
+      worker: "社畜",
+      rebel: "反骨",
+      expression: "表达"
+    };
+    const RARITY = {
+      N: { label: "N 普通嘴替", rank: 0, color: "#70665a" },
+      R: { label: "R 轻爽", rank: 1, color: "#287b91" },
+      SR: { label: "SR 爽文", rank: 2, color: "#6b55b8" },
+      SSR: { label: "SSR 传说", rank: 3, color: "#c48116" },
+      UR: { label: "UR 离谱宇宙", rank: 4, color: "#b93767" }
+    };
+
+    const ROLES = [
+      { id: "planner", title: "被改稿的策划", desc: "甲方一句不够高级，你的灵魂开始加载反骨", boost: { expression: 14, worker: 12, rebel: 8 } },
+      { id: "operator", title: "日报型运营", desc: "你每天都在给不存在的增长写墓志铭", boost: { pressure: 12, worker: 16, iq: 6 } },
+      { id: "designer", title: "像素级设计师", desc: "你和老板最大的分歧，是红色到底要多红", boost: { beauty: 12, emotion: -8, expression: 10 } },
+      { id: "developer", title: "背锅程序员", desc: "线上事故像天气预报，永远可能突然出现", boost: { iq: 15, stamina: 8, pressure: 10 } }
+    ];
+
+    const MOODS = [
+      { id: "calm", title: "冷静反杀", desc: "不吵不闹，但每句话都能精准命中流程漏洞", boost: { emotion: 18, expression: 8, rebel: 4 } },
+      { id: "rage", title: "怒气蓄满", desc: "第 18 次听到辛苦一下后，你开始发光", boost: { stamina: 14, rebel: 16, emotion: -18, imagination: 10 } },
+      { id: "lucky", title: "玄学锦鲤", desc: "你可能没做对什么，但宇宙总替你补一刀", boost: { luck: 20, imagination: 12, money: 4 } },
+      { id: "social", title: "人群显眼包", desc: "你发言不一定有用，但一定会被记住", boost: { charm: 15, expression: 14, pressure: 6 } }
+    ];
+
+    const EVENTS = [
+      {
+        id: "kpi_rage",
+        stage: "KPI 审判日",
+        icon: "📈",
+        speaker: "老板",
+        text: "老板把年度目标翻到最后一页，说：大家再挑战一下自己。你发现挑战的主要对象是你。",
+        choices: [
+          { text: "把 KPI 拆成老板也看不懂的模型", hint: "用专业打败专业", effects: { iq: 9, expression: 8, pressure: -4 }, tags: ["KPI炼金术"] },
+          { text: "当场问：挑战成功有挑战奖金吗", hint: "反骨但合理", effects: { rebel: 12, expression: 6, worker: -3 }, tags: ["反PUA"] },
+          { text: "默默接下，怒气值开始冒金光", hint: "超自然线索出现", effects: { stamina: 8, imagination: 10, emotion: -10, worker: 7 }, tags: ["怒气突破"] }
+        ]
+      },
+      {
+        id: "client_revision",
+        stage: "客户改稿夜",
+        icon: "🧾",
+        speaker: "客户",
+        text: "客户说：整体很好，就是想要一种低调奢华但又年轻活泼的宇宙感。截止时间是今晚。",
+        choices: [
+          { text: "优雅微笑，然后生成 12 个版本", hint: "你很强，但强得心酸", effects: { pressure: 10, worker: 8, stamina: -8 }, tags: ["客户改稿"] },
+          { text: "把需求翻译成人类语言发回去", hint: "嘴替能力启动", effects: { expression: 14, rebel: 8, charm: 4 }, tags: ["工位嘴替"] },
+          { text: "召唤平行宇宙的自己一起改", hint: "脑洞越高越合理", effects: { imagination: 16, iq: 5, emotion: -4 }, tags: ["平行协作"] }
+        ]
+      },
+      {
+        id: "meeting_trap",
+        stage: "无效会议",
+        icon: "📊",
+        speaker: "会议主持人",
+        text: "一个本来 15 分钟能说完的事，被做成了 96 页 PPT。你的工位灵魂离身体越来越远。",
+        choices: [
+          { text: "用三句话总结所有废话", hint: "表达力就是压缩算法", effects: { expression: 12, iq: 6, charm: 3 }, tags: ["会议压缩"] },
+          { text: "在会议纪要里埋下制度改革伏笔", hint: "表面记录，实则夺权", effects: { rebel: 10, pressure: 6, worker: 4 }, tags: ["制度伏笔"] },
+          { text: "灵魂出窍去火星开分会", hint: "现实和火星同时推进", effects: { imagination: 14, worker: 6, emotion: -4 }, tags: ["火星分会"] }
+        ]
+      },
+      {
+        id: "weekly_report",
+        stage: "周报文学",
+        icon: "📝",
+        speaker: "系统提醒",
+        text: "周五 18:27，系统提醒你提交周报。你一周最大的成果，是忍住没有把系统卸载。",
+        choices: [
+          { text: "把周报写成英雄史诗", hint: "汇报也可以是爽文", effects: { expression: 13, charm: 5, imagination: 8 }, tags: ["周报史诗"] },
+          { text: "精准列出无效流程造成的损耗", hint: "温柔但锋利", effects: { iq: 7, rebel: 10, pressure: 4 }, tags: ["流程审判"] },
+          { text: "复制上周模板，只改日期", hint: "社畜浓度稳定上升", effects: { worker: 10, stamina: 4, expression: -3 }, tags: ["模板复用"] }
+        ]
+      },
+      {
+        id: "star_dinner",
+        stage: "离谱邀约",
+        icon: "🍽️",
+        speaker: "陌生私信",
+        text: "你工位吐槽视频突然爆火。一个神秘经纪人邀请你和顶流明星共进晚餐，主题是：如何优雅拒绝无效加班。",
+        require: { charm: 55, expression: 55 },
+        choices: [
+          { text: "赴约，并把菜单改成反PUA宣言", hint: "红毯线开始变真", effects: { charm: 16, beauty: 8, expression: 8 }, tags: ["明星晚餐"] },
+          { text: "直播复盘职场话术", hint: "你正在成为互联网嘴替", effects: { expression: 18, money: 8, worker: -4 }, tags: ["爆红嘴替"] },
+          { text: "带着客户改稿去餐厅赶工", hint: "反差越痛，剧情越爽", effects: { worker: 12, pressure: 8, charm: 4 }, tags: ["红毯改稿"] }
+        ]
+      },
+      {
+        id: "alien_pm",
+        stage: "外星入侵",
+        icon: "🛸",
+        speaker: "外星舰队",
+        text: "外星舰队降临地球，点名要找最会写会议纪要的人类。全公司同时看向你。",
+        require: { imagination: 55, pressure: 45 },
+        choices: [
+          { text: "用三页 PPT 讲清入侵目标和排期", hint: "外星人第一次听懂项目管理", effects: { iq: 12, pressure: 10, expression: 10 }, tags: ["外星项目管理"] },
+          { text: "要求对方先走需求评审流程", hint: "宇宙级流程反杀", effects: { rebel: 13, worker: 8, charm: 5 }, tags: ["宇宙评审"] },
+          { text: "把舰队拉进周会", hint: "外星文明开始后悔", effects: { imagination: 10, expression: 8, worker: 5 }, tags: ["星际周会"] }
+        ]
+      },
+      {
+        id: "boss_message",
+        stage: "下班前五分钟",
+        icon: "💬",
+        speaker: "老板消息",
+        text: "18:55，老板发来一句：在吗？这两个字像一颗钉子，把你的灵魂钉回工位。",
+        choices: [
+          { text: "回复：不在，但制度在", hint: "今日反骨值到账", effects: { rebel: 14, expression: 8, worker: -6 }, tags: ["不在文学"] },
+          { text: "先截图，后装死", hint: "打工人经典自保", effects: { emotion: 8, pressure: -3, worker: 5 }, tags: ["消息装死"] },
+          { text: "让 AI 替你回一段企业级废话", hint: "科技改变摸鱼", effects: { iq: 8, expression: 8, imagination: 5 }, tags: ["AI嘴替"] }
+        ]
+      },
+      {
+        id: "final_gate",
+        stage: "命运结算",
+        icon: "⚡",
+        speaker: "工位系统",
+        text: "你的一天开始坍缩成爽文。系统正在检查：离谱是否自洽，反杀是否合理，提醒是否足够轻。",
+        final: true,
+        choices: [
+          { text: "生成我的工位爽文", hint: "爽完以后，再做五分钟正事", effects: {}, tags: ["结算"] }
+        ]
+      }
+    ];
+
+    const LINES = [
+      {
+        id: "saiyan",
+        rarity: "SSR",
+        icon: "🔥",
+        name: "超级赛亚人也要补 KPI",
+        need: s => s.stamina >= 70 && s.emotion <= 38 && s.worker >= 65 && s.imagination >= 70 && s.rebel >= 55,
+        story: {
+          identity: "超级赛亚人打工人",
+          power: "气功波、战斗力爆表、无效会议粉碎术",
+          place: "会议室变成战斗力测试场，大屏幕显示你的战斗力为 9999，老板输出为 5。",
+          counter: "你用三秒钟完成年度报表，又用一发气功波震碎了连续四小时的无效会议。",
+          highlight: "你金发冲天站在会议桌上，PPT 自动翻到最后一页，全场第一次听懂了项目重点。",
+          ending: "你没有毁灭公司，只是建立了新制度：能者多劳可以，但必须多钱、多休息、多尊重。",
+          quote: "你不是战斗力低，你只是被低效流程封印了。"
+        }
+      },
+      {
+        id: "president",
+        rarity: "SSR",
+        icon: "🏛️",
+        name: "美国总统禁止临下班开会",
+        need: s => s.expression >= 75 && s.charm >= 70 && s.pressure >= 65 && s.luck >= 55 && s.worker >= 45,
+        story: {
+          identity: "从年会嘴替爆红的美国总统",
+          power: "演讲、危机处理、把废话压缩成法律条文",
+          place: "白宫战情室里，幕僚问你第一优先级是什么，你说：先废除 18:55 发起的会。",
+          counter: "你签下第一条法案：任何会议必须有议题、有结论、有负责人，否则自动转化为带薪休息。",
+          highlight: "全球直播里，你把周报模板投到大屏上，认真解释为什么它伤害人类文明。",
+          ending: "美国经济没有立刻腾飞，但无数打工人第一次准点吃上晚饭。",
+          quote: "真正的领导力，是让别人不必用加班证明忠诚。"
+        }
+      },
+      {
+        id: "mars_king",
+        rarity: "UR",
+        icon: "🪐",
+        name: "火星国王不交日报",
+        need: s => s.imagination >= 84 && s.luck >= 58 && s.rebel >= 60 && s.worker >= 55,
+        story: {
+          identity: "火星第一任国王",
+          power: "星球分配权、低重力摸鱼、跨星际反 PUA",
+          place: "你在火星加冕，王冠还没戴稳，手机弹出公司提醒：今日日报未提交。",
+          counter: "你发布火星第一条国策：不加无意义班，不写无意义日报，不让老板用地球规则管理火星。",
+          highlight: "地球总部要求你回会议室，你反手把会议室设为火星驻地大使馆。",
+          ending: "火星文明起步不靠殖民，靠准点下班和尊重边界。",
+          quote: "你不是逃离工位，你只是把工位升维成了王座。"
+        }
+      },
+      {
+        id: "alien_pm",
+        rarity: "SR",
+        icon: "🛸",
+        name: "外星舰队项目管理师",
+        need: s => s.iq >= 60 && s.expression >= 52 && s.pressure >= 58 && s.worker >= 62 && s.imagination >= 62,
+        story: {
+          identity: "地球外星联合项目总指挥",
+          power: "会议纪要、资源排期、让外星人也服的责任矩阵",
+          place: "母舰主屏幕显示：目标、资源、路径、负责人。外星人沉默了，他们第一次见到这么可怕的文明工具。",
+          counter: "你把入侵计划拆成 48 个待办，要求每个舰队负责人日更进度。对方当场投降。",
+          highlight: "联合国给你颁奖，你却只问：这个项目算外包还是内部转岗？",
+          ending: "地球得救了，公司却让你写一份复盘。你写了四个字：减少会议。",
+          quote: "能管理甲方的人，确实也能管理外星人。"
+        }
+      },
+      {
+        id: "cover_model",
+        rarity: "SR",
+        icon: "📸",
+        name: "疲惫美学封面模特",
+        need: s => s.beauty >= 78 && s.charm >= 58 && s.luck >= 48,
+        story: {
+          identity: "国际杂志疲惫美学封面人物",
+          power: "工位自拍、红毯淡定、把黑眼圈变成高级感",
+          place: "红毯灯光亮起，你手里还拿着客户刚发来的第 12 版修改意见。",
+          counter: "你对镜头说：真正的时尚，是拒绝临下班改稿。全网打工人同时转发。",
+          highlight: "杂志标题写着：她不是困，她是在凝视资本主义。",
+          ending: "你没有离开职场，只是让职场第一次承认疲惫也有审美价值。",
+          quote: "你的黑眼圈不是瑕疵，是项目管理留下的年轮。"
+        }
+      },
+      {
+        id: "spokesperson",
+        rarity: "R",
+        icon: "🎤",
+        name: "互联网工位嘴替",
+        need: s => s.expression >= 65 && s.rebel >= 45,
+        story: {
+          identity: "全网打工人的嘴替",
+          power: "精准吐槽、温柔反杀、把委屈说成人话",
+          place: "你在年会上拿起麦克风，全场以为你要感谢公司，结果你感谢了自己还没疯。",
+          counter: "你没有骂人，只是逐条解释为什么无效流程会吞掉人的热情。",
+          highlight: "视频爆火后，老板问你能不能低调点。你说：可以，先把会也低调点。",
+          ending: "你成了公司最不敢惹的人，因为你说的每句话都能被截图流传。",
+          quote: "嘴替不是情绪失控，是表达终于获得工牌。"
+        }
+      },
+      {
+        id: "ordinary",
+        rarity: "N",
+        icon: "🌱",
+        name: "稳定回血打工人",
+        need: () => true,
+        story: {
+          identity: "普通但没被彻底驯化的打工人",
+          power: "截图自保、准点吃饭、周末短暂复活",
+          place: "你还在工位上，但学会了把边界藏进日历，把情绪放回自己手里。",
+          counter: "你没有掀翻公司，只是拒绝了一个本不该属于你的锅。",
+          highlight: "某个周五，你准点关电脑，第一次没有解释。",
+          ending: "这不是最爽的结局，但你保住了一点自己。对普通人来说，这已经很难。",
+          quote: "不是每一次反杀都要惊天动地，有时只是准点下班。"
+        }
+      }
+    ];
+
+    const REMINDERS = [
+      "爽完了，打开那个文档，先写标题。五分钟就算赢。",
+      "现在去喝口水，再处理一个最小任务。",
+      "把最大的问题拆成一句话，先发出去。",
+      "现实拉回：先做一件不超过五分钟的小事。"
+    ];
+
+    let codex = loadCodex();
+    let game = null;
+    let selectedRole = ROLES[0].id;
+    let selectedMood = MOODS[0].id;
+    let lastDelta = "";
+    let deferredPrompt = null;
+    let lastMarkdown = "";
+
+    const main = document.getElementById("main");
+    const statsEl = document.getElementById("stats");
+    const footerText = document.getElementById("footerText");
+    const progressPill = document.getElementById("progressPill");
+    const installBtn = document.getElementById("installBtn");
+
+    document.getElementById("codexBtn").addEventListener("click", showCodex);
+    installBtn.addEventListener("click", installApp);
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      deferredPrompt = event;
+      installBtn.style.display = "inline-grid";
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+
+    function loadCodex() {
+      try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }
+      catch (err) { return {}; }
+    }
+
+    function saveCodex() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(codex));
+      renderProgress();
+    }
+
+    function installApp() {
+      if (!deferredPrompt) {
+        footerText.textContent = "浏览器出现安装入口时，就可以把它加到桌面";
+        return;
+      }
+      deferredPrompt.prompt();
+      deferredPrompt = null;
+    }
+
+    function renderProgress() {
+      progressPill.textContent = `图鉴 ${Object.keys(codex).length}/${LINES.length}`;
+    }
+
+    function baseStats() {
+      return {
+        beauty: 42, stamina: 44, money: 36, iq: 48,
+        imagination: 44, emotion: 50, luck: 42, charm: 42,
+        pressure: 48, worker: 58, rebel: 44, expression: 48
+      };
+    }
+
+    function applyBoost(stats, boost) {
+      Object.entries(boost || {}).forEach(([k, v]) => stats[k] = clamp(stats[k] + v));
+    }
+
+    function clamp(n) {
+      return Math.max(0, Math.min(100, n));
+    }
+
+    function renderStats() {
+      const stats = game ? game.stats : baseStats();
+      statsEl.innerHTML = STAT_KEYS.map(k => `
+        <div class="stat"><b>${stats[k]}</b><span>${STAT_LABELS[k]}</span></div>
+      `).join("");
+      renderProgress();
+    }
+
+    function showHome() {
+      game = null;
+      renderStats();
+      footerText.textContent = "荒诞可以，逻辑不能碎";
+      main.innerHTML = `
+        <div class="home">
+          <div class="hero-icon">💥</div>
+          <div>
+            <h1>工位爽文局</h1>
+            <p class="sub">生成一段离谱但自洽的打工人平行人生。可以火星登基、赛亚人爆发、外星项目管理，但永远逃不开 KPI、周报和下班前消息。</p>
+          </div>
+          <div class="badge-row">
+            <span class="badge">PWA 试玩包</span>
+            <span class="badge">12 属性</span>
+            <span class="badge">SSR / UR</span>
+            <span class="badge">Markdown 输出</span>
+          </div>
+          <div class="card">
+            <p class="sub">先选一个工位身份和今日精神状态，再经历 5 张职场事件卡，最后生成一篇可复制的爽文结果。</p>
+          </div>
+          <button class="btn green" id="goSetup">开始生成</button>
+          <button class="btn alt" id="goCodex">查看结局图鉴</button>
+        </div>
+      `;
+      document.getElementById("goSetup").addEventListener("click", showSetup);
+      document.getElementById("goCodex").addEventListener("click", showCodex);
+    }
+
+    function showSetup() {
+      renderStats();
+      footerText.textContent = "选择会影响属性初值和稀有线触发";
+      main.innerHTML = `
+        <div class="panel">
+          <h2>开局设定</h2>
+          <p class="sub">第一版先用两个维度控制初始属性。后续可以继续加行业、城市、老板类型、痛点包。</p>
+          <div class="setup-grid">
+            <div class="setup-title"><span>你的工位身份</span><span>必选</span></div>
+            <div class="chip-grid">
+              ${ROLES.map(role => `<button class="chip ${role.id === selectedRole ? "active" : ""}" data-role="${role.id}"><strong>${role.title}</strong>${role.desc}</button>`).join("")}
+            </div>
+            <div class="setup-title"><span>今日精神状态</span><span>必选</span></div>
+            <div class="chip-grid">
+              ${MOODS.map(mood => `<button class="chip ${mood.id === selectedMood ? "active" : ""}" data-mood="${mood.id}"><strong>${mood.title}</strong>${mood.desc}</button>`).join("")}
+            </div>
+          </div>
+          <button class="btn gold" id="startGame">进入工位宇宙</button>
+          <button class="btn alt" id="backHome">返回</button>
+        </div>
+      `;
+      main.querySelectorAll("[data-role]").forEach(btn => btn.addEventListener("click", () => { selectedRole = btn.dataset.role; showSetup(); }));
+      main.querySelectorAll("[data-mood]").forEach(btn => btn.addEventListener("click", () => { selectedMood = btn.dataset.mood; showSetup(); }));
+      document.getElementById("startGame").addEventListener("click", startGame);
+      document.getElementById("backHome").addEventListener("click", showHome);
+    }
+
+    function startGame() {
+      const role = ROLES.find(x => x.id === selectedRole);
+      const mood = MOODS.find(x => x.id === selectedMood);
+      const stats = baseStats();
+      applyBoost(stats, role.boost);
+      applyBoost(stats, mood.boost);
+      game = {
+        turn: 0,
+        used: [],
+        tags: [role.title, mood.title],
+        role,
+        mood,
+        stats
+      };
+      lastDelta = `你的初始身份是「${role.title}」，今日状态是「${mood.title}」。`;
+      nextEvent();
+    }
+
+    function canUse(event) {
+      if (event.final) return game.turn >= 5;
+      if (game.used.includes(event.id)) return false;
+      if (!event.require) return true;
+      return Object.entries(event.require).every(([k, v]) => game.stats[k] >= v);
+    }
+
+    function nextEvent() {
+      renderStats();
+      footerText.textContent = `事件卡 ${Math.min(game.turn + 1, 6)} / 6`;
+      const finalEvent = EVENTS.find(e => e.final);
+      const event = game.turn >= 5
+        ? finalEvent
+        : pick(EVENTS.filter(canUse).filter(e => !e.final)) || finalEvent;
+      renderEvent(event);
+    }
+
+    function pick(list) {
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function renderEvent(event) {
+      main.innerHTML = `
+        <div class="panel">
+          ${lastDelta ? `<div class="card delta">${lastDelta}</div>` : ""}
+          <div class="event-head"><span>${event.stage}</span><span>${event.final ? "命运结算" : "保持职场反差"}</span></div>
+          <div class="card scene">
+            <div class="scene-icon">${event.icon}</div>
+            <div>
+              <div class="speaker">${event.speaker}</div>
+              <p class="scene-text">${event.text}</p>
+            </div>
+          </div>
+          <div class="choice-list">
+            ${event.choices.map((choice, i) => `
+              <button class="choice" data-choice="${i}">
+                <b>${choice.text}</b>
+                <span>${choice.hint}</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+      main.querySelectorAll("[data-choice]").forEach(btn => {
+        btn.addEventListener("click", () => choose(event, event.choices[Number(btn.dataset.choice)]));
+      });
+    }
+
+    function choose(event, choice) {
+      if (!event.final) {
+        game.turn += 1;
+        game.used.push(event.id);
+      }
+      Object.entries(choice.effects || {}).forEach(([k, v]) => game.stats[k] = clamp(game.stats[k] + v));
+      (choice.tags || []).forEach(tag => { if (!game.tags.includes(tag)) game.tags.push(tag); });
+      lastDelta = buildDelta(choice);
+      if (event.final) return finish();
+      nextEvent();
+    }
+
+    function buildDelta(choice) {
+      const values = Object.entries(choice.effects || {}).map(([k, v]) => `<span class="${v >= 0 ? "up" : "down"}">${STAT_LABELS[k]}${v >= 0 ? "+" : ""}${v}</span>`).join("");
+      const tags = (choice.tags || []).map(tag => `<span>标签：${tag}</span>`).join("");
+      return `你选择了「${choice.text}」。<div class="delta-tags">${values}${tags}</div>`;
+    }
+
+    function finish() {
+      const line = [...LINES].sort((a, b) => RARITY[b.rarity].rank - RARITY[a.rarity].rank).find(x => x.need(game.stats));
+      codex[line.id] = true;
+      saveCodex();
+      renderStats();
+      const markdown = composeMarkdown(line);
+      lastMarkdown = markdown;
+      footerText.textContent = `已生成：${line.name}`;
+      main.innerHTML = `
+        <div class="result">
+          <span class="rarity" style="background:${RARITY[line.rarity].color}">${RARITY[line.rarity].label}</span>
+          <h2>${line.icon} ${line.name}</h2>
+          <p class="sub">已按“普通打工人状态 + 职场痛点 + 离谱触发 + 身份突变 + 职场反差 + 爽文反杀 + 现实拉回”生成。</p>
+          <div class="story">
+            ${storyBlocks(line).map(block => `<div class="story-block"><h3>${block.title}</h3><p>${block.body}</p></div>`).join("")}
+          </div>
+          <button class="btn purple" id="copyMd">复制 Markdown</button>
+          <button class="btn green" id="again">再生成一局</button>
+          <button class="btn alt" id="viewMd">查看完整 Markdown</button>
+        </div>
+      `;
+      document.getElementById("copyMd").addEventListener("click", copyMarkdown);
+      document.getElementById("again").addEventListener("click", showSetup);
+      document.getElementById("viewMd").addEventListener("click", showMarkdown);
+    }
+
+    function sourcePain() {
+      const map = {
+        "KPI炼金术": "KPI 不合理，但所有人默认你可以完成。",
+        "客户改稿": "客户要求永远很抽象，截止时间永远很具体。",
+        "会议压缩": "会议太长，结论太少，人生被 PPT 偷走。",
+        "周报史诗": "你被迫把普通一周写成战略突破。",
+        "不在文学": "下班前五分钟的老板消息，是现代职场惊悚片。"
+      };
+      const hit = game.tags.find(tag => map[tag]);
+      return map[hit] || "你只是想好好下班，但工位宇宙总有新任务。";
+    }
+
+    function triggerText(line) {
+      if (line.id === "saiyan") return "在第 18 次听到“辛苦一下”后，你的怒气值突破宇宙阈值，头发当场变金。";
+      if (line.id === "mars_king") return "老板说让你承担更多，宇宙系统理解错了，直接分配给你一颗火星。";
+      if (line.id === "president") return "你在年会即兴吐槽无效会议，视频全球爆火，随后被推上竞选舞台。";
+      if (line.id === "alien_pm") return "外星舰队入侵地球，却发现最可怕的人类技能是会议纪要。";
+      if (line.id === "cover_model") return "你随手拍下工位自拍，却被国际杂志误选为疲惫美学封面人物。";
+      if (line.id === "spokesperson") return "你的工位吐槽被全网转发，因为大家终于听到有人把委屈说成人话。";
+      return "某个普通工作日，你突然意识到：不被彻底吞掉，也是一种反杀。";
+    }
+
+    function storyBlocks(line) {
+      const reminder = pick(REMINDERS);
+      return [
+        { title: "你的原始身份", body: `你是${game.role.title}，状态是${game.mood.title}。` },
+        { title: "职场痛点", body: sourcePain() },
+        { title: "离谱触发", body: triggerText(line) },
+        { title: "你变成了", body: line.story.identity },
+        { title: "你获得了", body: line.story.power },
+        { title: "场景突然变成", body: line.story.place },
+        { title: "职场反差", body: `无论剧情多离谱，${game.tags.includes("红毯改稿") ? "客户改稿仍然追到了红毯现场" : "KPI、周报、会议和老板消息仍然试图把你拽回工位"}。` },
+        { title: "爽文反杀", body: line.story.counter },
+        { title: "高光时刻", body: line.story.highlight },
+        { title: "最终结局", body: line.story.ending },
+        { title: "系统判词", body: line.story.quote },
+        { title: "现在干点啥", body: reminder }
+      ];
+    }
+
+    function composeMarkdown(line) {
+      return `# 《${line.name}》\n\n${storyBlocks(line).map(block => `## ${block.title}\n\n${block.body}`).join("\n\n")}\n`;
+    }
+
+    function copyMarkdown() {
+      navigator.clipboard?.writeText(lastMarkdown).then(() => {
+        footerText.textContent = "Markdown 已复制";
+      }).catch(() => showMarkdown());
+    }
+
+    function showMarkdown() {
+      footerText.textContent = "可复制 Markdown 输出";
+      main.innerHTML = `
+        <div class="panel">
+          <h2>完整 Markdown</h2>
+          <textarea readonly>${escapeHtml(lastMarkdown)}</textarea>
+          <button class="btn purple" id="copyAgain">复制 Markdown</button>
+          <button class="btn alt" id="backResult">返回首页</button>
+        </div>
+      `;
+      document.getElementById("copyAgain").addEventListener("click", copyMarkdown);
+      document.getElementById("backResult").addEventListener("click", showHome);
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    }
+
+    function showCodex() {
+      renderStats();
+      footerText.textContent = "稀有结局靠属性组合触发";
+      const tiers = ["UR", "SSR", "SR", "R", "N"];
+      main.innerHTML = `
+        <div class="panel">
+          <h2>结局图鉴</h2>
+          <p class="sub">已解锁 ${Object.keys(codex).length} / ${LINES.length} 个身份线。后续新增结局只需要扩展 LINES 数据。</p>
+          ${tiers.map(tier => {
+            const list = LINES.filter(x => x.rarity === tier);
+            if (!list.length) return "";
+            return `
+              <div class="section-title" style="color:${RARITY[tier].color}">
+                <span>${RARITY[tier].label}</span><span>${list.filter(x => codex[x.id]).length}/${list.length}</span>
+              </div>
+              <div class="codex-grid">
+                ${list.map(line => codex[line.id] ? `
+                  <button class="mini" data-line="${line.id}" style="border-color:${RARITY[line.rarity].color}">
+                    <span class="e">${line.icon}</span><span class="n">${line.name}</span><span class="r" style="color:${RARITY[line.rarity].color}">${line.rarity}</span>
+                  </button>
+                ` : `
+                  <div class="mini locked"><span class="e">?</span><span class="n">未解锁</span><span class="r" style="color:${RARITY[line.rarity].color}">${line.rarity}</span></div>
+                `).join("")}
+              </div>
+            `;
+          }).join("")}
+          <button class="btn green" id="codexStart">继续生成</button>
+          <button class="btn alt" id="codexBack">返回首页</button>
+        </div>
+      `;
+      main.querySelectorAll("[data-line]").forEach(btn => btn.addEventListener("click", () => showLineDetail(btn.dataset.line)));
+      document.getElementById("codexStart").addEventListener("click", showSetup);
+      document.getElementById("codexBack").addEventListener("click", showHome);
+    }
+
+    function showLineDetail(id) {
+      const line = LINES.find(x => x.id === id);
+      footerText.textContent = "已收藏身份线";
+      main.innerHTML = `
+        <div class="result">
+          <span class="rarity" style="background:${RARITY[line.rarity].color}">${RARITY[line.rarity].label}</span>
+          <h2>${line.icon} ${line.name}</h2>
+          <div class="story-block"><h3>系统判词</h3><p>${line.story.quote}</p></div>
+          <div class="story-block"><h3>最终结局</h3><p>${line.story.ending}</p></div>
+          <button class="btn alt" id="backCodex">返回图鉴</button>
+        </div>
+      `;
+      document.getElementById("backCodex").addEventListener("click", showCodex);
+    }
+
+    showHome();
+  </script>
+</body>
+</html>
